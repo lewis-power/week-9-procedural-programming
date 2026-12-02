@@ -29,16 +29,43 @@ class Book:
         print(f"Author: {self.author}")
         print(f"Available: {'Yes' if self.is_available else 'No'}")
 
+# Class Library with a list of books and methods to add, remove and display books in the library.
+class Library:
+    def __init__(self):
+        self.books = []
+
+    def add_book(self, book):
+        self.books.append(book)
+        print(f"Added '{book.title}' by {book.author} to the Library.")
+
+    def remove_book(self, book):
+        if book in self.books:
+            self.books.remove(book)
+            print(f"Removed '{book.title}' by {book.author} from the Library.")
+        else:
+            print(f"'{book.title}' is not in the Library.")
+
+    def display_books(self):
+        if not self.books:
+            print("No books in the Library.")
+        else:
+            print("Books in the Library:")
+            for book in self.books:
+                book.display_info()
+                print()
+
 # Example to test the Book class
 book_1 = Book("1984", "George Orwell")
 book_2 = Book("To Kill a Mockingbird", "Harper Lee", False)
 book_3 = Book("The Great Gatsby", "F. Scott Fitzgerald")
 
+library = Library()
+library.add_book(book_1)
+library.add_book(book_2)
+library.add_book(book_3)
+
 def list_books():
-    print("Available Books:")
-    for book in [book_1, book_2, book_3]:
-        book.display_info()
-        print()
+    library.display_books()
 
 def main():
     list_books()
@@ -47,11 +74,12 @@ def main():
         print("1. Borrow a Book")
         print("2. Return a Book")
         print("3. List Available Books")
-        print("4. Exit")
+        print("4. Add a Book")
+        print("5. Exit")
         choice = input("Enter your choice: ")
         if choice == '1':
             title = input("Enter the title of the book you want to borrow: ")
-            for book in [book_1, book_2, book_3]:
+            for book in library.books:
                 if book.title.lower() == title.lower():
                     book.borrow()
                     break
@@ -59,15 +87,20 @@ def main():
                 print(f"Book '{title}' not found.")
         elif choice == '2':
             title = input("Enter the title of the book you want to return: ")
-            for book in [book_1, book_2, book_3]:
+            for book in library.books:
                 if book.title.lower() == title.lower():
                     book.return_book()
                     break
             else:
                 print(f"Book '{title}' not found.")
         elif choice == '3':
-            list_books()
+            library.display_books()
         elif choice == '4':
+            title = input("Enter the title of the book you want to add: ")
+            author = input("Enter the author of the book you want to add: ")
+            new_book = Book(title, author)
+            library.add_book(new_book)
+        elif choice == '5':
             print("Exiting the library system. Goodbye!")
             break
         else:
